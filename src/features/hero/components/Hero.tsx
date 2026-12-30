@@ -61,9 +61,9 @@ export function Hero({ t }: HeroProps) {
               className="block overflow-hidden pb-[.08em] -mb-[.08em] rtl:pb-[.22em] rtl:-mb-[.22em]"
             >
               <HeroItem kind="line" className="text-brand">
-                <span className="beam-text block [--beam-color:var(--brand-soft)]" data-text={`${accent}.`}>
+                <span className="beam-text block [--beam-color:var(--brand-soft)]" data-text={`${accent}${t.headingStop}`}>
                   {accent}
-                  <span className="text-ink">.</span>
+                  <span className="text-ink">{t.headingStop}</span>
                 </span>
               </HeroItem>
             </span>

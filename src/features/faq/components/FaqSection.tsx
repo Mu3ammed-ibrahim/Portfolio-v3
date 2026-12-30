@@ -13,7 +13,7 @@ export function FaqSection({ t }: FaqSectionProps) {
         {/* Sticky below the 64px header so the title stays in view beside a long list. */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div data-outro="start">
-            <SectionHeading eyebrow={t.faq.rail}>{t.faq.heading}</SectionHeading>
+            <SectionHeading stop={t.headingStop} eyebrow={t.faq.rail}>{t.faq.heading}</SectionHeading>
           </div>
         </div>
         <div data-outro="recede" className="relative">

@@ -9,6 +9,8 @@ type SectionHeadingProps = {
   motion?: "split" | "scrub";
   /** Closing words set in the brand colour, kept on one line with the full stop. */
   accent?: string;
+  /** `t.headingStop`: the closing full stop, empty in Arabic. */
+  stop: string;
   children: ReactNode;
 };
 
@@ -22,7 +24,7 @@ const sizes = {
 };
 
 /** Condensed display title closed by the brand-coloured full stop from the reference. */
-export function SectionHeading({ eyebrow, size = "lg", motion = "split", accent, children }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, size = "lg", motion = "split", accent, stop, children }: SectionHeadingProps) {
   return (
     <div>
       {eyebrow ? (
@@ -40,7 +42,12 @@ export function SectionHeading({ eyebrow, size = "lg", motion = "split", accent,
       >
         {children}
         {accent ? " " : null}
-        <span className={accent ? "whitespace-nowrap text-brand" : "text-brand"}>{accent}.</span>
+        {accent || stop ? (
+          <span className={accent ? "whitespace-nowrap text-brand" : "text-brand"}>
+            {accent}
+            {stop}
+          </span>
+        ) : null}
       </h2>
     </div>
   );
