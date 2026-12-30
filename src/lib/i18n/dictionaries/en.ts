@@ -190,6 +190,8 @@ export const en = {
     backTop: "Back to top",
   },
   arrows: { forward: "→" },
+  // The accent-coloured full stop that closes display headings; Arabic leaves it off.
+  headingStop: ".",
 };
 
 export type Dictionary = typeof en;

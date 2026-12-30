@@ -12,7 +12,7 @@ export function AboutSection({ t }: AboutSectionProps) {
       <div aria-hidden className="dots pointer-events-none absolute top-[18%] start-[2%] hidden h-28 w-40 lg:block" />
       <RevealGroup className="wrap grid grid-cols-1 gap-10 py-18 lg:grid-cols-[1.05fr_1fr_.8fr] lg:items-center lg:gap-14 lg:py-24">
         <div data-outro="start">
-          <SectionHeading size="md" motion="scrub" accent={t.about.highlight}>
+          <SectionHeading stop={t.headingStop} size="md" motion="scrub" accent={t.about.highlight}>
             {t.about.heading}
           </SectionHeading>
         </div>

@@ -12,7 +12,7 @@ export function StackSection({ t }: StackSectionProps) {
         <div data-outro="start" className="flex-none">
           <h2 data-split className="disp text-[clamp(30px,2.4vw,36px)] rtl:text-[clamp(26px,2vw,30px)]">
             {t.stack.heading}
-            <span className="text-brand">.</span>
+            <span className="text-brand">{t.headingStop}</span>
           </h2>
         </div>
         {/* Brand names read left-to-right in both languages */}

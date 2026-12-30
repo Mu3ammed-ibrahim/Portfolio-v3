@@ -22,7 +22,7 @@ export function WorkSection({ t, locale }: WorkSectionProps) {
     >
       <RevealGroup className="wrap w-full pt-[calc(var(--cut)+56px)] pb-[calc(var(--cut)+48px)] group-data-pinned/work:pt-[76px] max-sm:group-data-pinned/work:pb-0">
         <WorkCarousel
-          header={<SectionHeading eyebrow={t.work.rail}>{t.work.heading}</SectionHeading>}
+          header={<SectionHeading stop={t.headingStop} eyebrow={t.work.rail}>{t.work.heading}</SectionHeading>}
           action={
             <ActionLink href={site.github} variant="outline" external>
               {t.work.viewAll}

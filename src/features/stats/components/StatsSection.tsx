@@ -22,7 +22,7 @@ export function StatsSection({ t }: StatsSectionProps) {
     <SectionBand>
       <RevealGroup className="wrap grid grid-cols-1 gap-10 py-18 lg:grid-cols-[.7fr_2fr] lg:items-center lg:gap-14 lg:py-24">
         <div data-outro="start">
-          <SectionHeading>{t.stats.heading}</SectionHeading>
+          <SectionHeading stop={t.headingStop}>{t.stats.heading}</SectionHeading>
         </div>
         <ul data-outro="lift" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {stats.map((stat, index) => {
