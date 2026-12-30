@@ -35,11 +35,8 @@ export function Hero({ t }: HeroProps) {
       <div className="wrap w-full pt-32 pb-[calc(var(--cut)+56px)] lg:pb-[calc(var(--cut)+40px)]">
         <HeroIntro className="max-w-[640px]">
           <div data-outro="lift">
-            <HeroItem className="meta mb-6 flex items-center gap-3 text-brand">
+            <HeroItem className="meta mb-6 text-brand">
               {t.hero.kicker}
-              <span aria-hidden className="font-latin tracking-[.3em]">
-                {"//////"}
-              </span>
             </HeroItem>
           </div>
 

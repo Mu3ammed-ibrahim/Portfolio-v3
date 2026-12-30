@@ -19,11 +19,8 @@ export function ContactSection({ t }: ContactSectionProps) {
             className="absolute -inset-y-24 -start-[100vw] end-0 hidden slant-end bg-brand lg:block"
           />
           {/* Ground on brand is 4.6:1; ink is only large-text safe, so the small label uses ground. */}
-          <p data-reveal className="meta relative mb-5 flex items-center gap-3 text-ground">
+          <p data-reveal className="meta relative mb-5 text-ground">
             {t.contact.rail}
-            <span aria-hidden className="font-latin tracking-[.3em]">
-              {"//////"}
-            </span>
           </p>
           <h2
             data-split
