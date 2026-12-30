@@ -28,11 +28,8 @@ export function SectionHeading({ eyebrow, size = "lg", motion = "split", accent,
   return (
     <div>
       {eyebrow ? (
-        <p data-reveal className="meta mb-4 flex items-center gap-3 text-brand">
+        <p data-reveal className="meta mb-4 text-brand">
           {eyebrow}
-          <span aria-hidden className="font-latin tracking-[.3em]">
-            {"//////"}
-          </span>
         </p>
       ) : null}
       <h2
