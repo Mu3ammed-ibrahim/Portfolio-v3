@@ -32,6 +32,7 @@ export function ActionLink({
   return (
     <a
       href={href}
+      data-magnetic
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className={cn(
         "group/action meta inline-flex items-center gap-3 border text-[11px] font-bold whitespace-nowrap transition-[background-color,color,border-color,scale] duration-300 active:scale-[0.98]",

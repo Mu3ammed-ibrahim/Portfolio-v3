@@ -7,6 +7,8 @@ type SectionHeadingProps = {
   size?: "lg" | "md";
   /** "split" rises letter by letter on entry; "scrub" brightens word by word with scroll. */
   motion?: "split" | "scrub";
+  /** Closing words set in the brand colour, kept on one line with the full stop. */
+  accent?: string;
   children: ReactNode;
 };
 
@@ -20,7 +22,7 @@ const sizes = {
 };
 
 /** Condensed display title closed by the brand-coloured full stop from the reference. */
-export function SectionHeading({ eyebrow, size = "lg", motion = "split", children }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, size = "lg", motion = "split", accent, children }: SectionHeadingProps) {
   return (
     <div>
       {eyebrow ? (
@@ -37,7 +39,8 @@ export function SectionHeading({ eyebrow, size = "lg", motion = "split", childre
         className={`disp ${sizes[size]}`}
       >
         {children}
-        <span className="text-brand">.</span>
+        {accent ? " " : null}
+        <span className={accent ? "whitespace-nowrap text-brand" : "text-brand"}>{accent}.</span>
       </h2>
     </div>
   );

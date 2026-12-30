@@ -14,16 +14,12 @@ export function WorkSection({ t, locale }: WorkSectionProps) {
   return (
     // overflow-clip, not hidden: a hidden box can still be scrolled by focus, which would jerk the
     // pinned track. While pinned (data-pinned, set by usePinnedTrack) the panel fills the viewport,
-    // centred, with only the header's height kept clear on top.
+    // centred, with only the header's height kept clear on top; the negative scroll margin cancels the
+    // page's header offset so nav links land exactly where the pin starts.
     <section
       id="work"
-      className="group/work relative z-[1] overflow-clip data-pinned:flex data-pinned:min-h-svh data-pinned:items-center"
+      className="group/work relative z-[1] overflow-clip data-pinned:-scroll-mt-18 data-pinned:flex data-pinned:min-h-svh data-pinned:items-center"
     >
-      {/* Brand wedge bleeding off the reading end, as in the reference */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute end-0 bottom-[12%] -z-10 hidden size-[clamp(160px,18vw,300px)] wedge-end bg-brand lg:block"
-      />
       <RevealGroup className="wrap w-full pt-[calc(var(--cut)+56px)] pb-[calc(var(--cut)+48px)] group-data-pinned/work:pt-[76px] max-sm:group-data-pinned/work:pb-0">
         <WorkCarousel
           header={<SectionHeading eyebrow={t.work.rail}>{t.work.heading}</SectionHeading>}
@@ -33,15 +29,12 @@ export function WorkSection({ t, locale }: WorkSectionProps) {
             </ActionLink>
           }
           labels={{ prev: t.work.prev, next: t.work.next }}
+          total={projects.length}
         >
           {projects.map((project, index) => (
-            <li key={project.slug} data-reveal={0.1 + index * 0.08} className="snap-start">
-              <ProjectCard
-                project={project}
-                kind={t.work.projects[project.slug]}
-                repoLabel={t.work.repo}
-                locale={locale}
-              />
+            // Only the first project is on screen as the section enters; the rest arrive with the pan.
+            <li key={project.slug} data-unveil={index === 0 ? 0.15 : undefined} className="snap-start">
+              <ProjectCard project={project} t={t.work} locale={locale} />
             </li>
           ))}
         </WorkCarousel>

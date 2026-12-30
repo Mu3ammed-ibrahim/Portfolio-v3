@@ -2,7 +2,9 @@
 
 import { useRef, type ReactNode } from "react";
 import { EASE_OUT, MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
+import { onIdle } from "@/lib/idle";
 import { INTRO_ID, whenIntroDone } from "@/lib/intro-gate";
+import { buildOutros } from "@/lib/section-motion";
 
 type HeroIntroProps = { children: ReactNode; className?: string };
 
@@ -17,6 +19,17 @@ export function HeroIntro({ children, className }: HeroIntroProps) {
 
   useGSAP(
     () => {
+      // The hero fills the first screen, so it starts leaving with the first scroll. The outro moves
+      // the wrappers around the items below, never the items, so it can't fight the entrance.
+      gsap.matchMedia().add(MOTION_OK, (context) =>
+        onIdle(() =>
+          context.add(() => {
+            const section = scope.current?.closest("section");
+            if (section) buildOutros(section, { start: "top top", end: "bottom 30%" });
+          }),
+        ),
+      );
+
       // The hero beams in globals.css wait for this mark.
       const markReady = () => scope.current?.setAttribute("data-hero-ready", "");
       if (document.getElementById(INTRO_ID)?.dataset.intro !== "play") {

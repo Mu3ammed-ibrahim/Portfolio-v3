@@ -14,14 +14,17 @@ export type ProjectName =
   | { latin: string; arabic?: string }
   | { latin?: undefined; arabic: string };
 
+/** Laptop and dashboard shots are 16:9, phone shots 4:5; the frame takes its ratio from this. */
+export type Shot = { src: string; device: keyof Dictionary["work"]["devices"] };
+
 export type Project = {
   slug: ProjectSlug;
-  image: string;
+  /** In reading order. Pinned phones stack them in one frame and wipe from the first to the second. */
+  shots: [Shot, ...Shot[]];
   tags: string[];
   name: ProjectName;
-  /** Both optional: a project with neither renders as presentation rather than a dead link. */
+  /** Optional: a project without it renders as presentation rather than a dead link. */
   liveHref?: string;
-  repoHref?: string;
 };
 
 /** One line of the name lockup, tagged with the script it is written in. */
@@ -42,45 +45,47 @@ export function nameLines(name: ProjectName, locale: Locale): [NameLine, ...Name
   return locale === "ar" ? [arabic, latin] : [latin, arabic];
 }
 
+// next/image caches by path for a month (see next.config.ts): replace a shot under a new filename.
+const laptop = (name: string): Shot => ({ src: `/work/${name}-laptop.jpg`, device: "laptop" });
+const phone = (name: string): Shot => ({ src: `/work/${name}-phone.jpg`, device: "phone" });
+
 export const projects: Project[] = [
   {
     slug: "drphoto",
-    image: "/work/drphoto.png",
+    shots: [laptop("drphoto"), phone("drphoto")],
     tags: ["Next.js", "Tailwind", "Bilingual"],
     name: { latin: "Dr.Photo" },
     liveHref: "https://www.dr-photograph.com/",
   },
   {
-    slug: "dhil-alsharq",
-    image: "/work/dhil-alsharq.png",
+    slug: "alkham",
+    shots: [laptop("alkham"), { src: "/work/alkham-dashboard.jpg", device: "dashboard" }],
+    tags: ["Bilingual", "RTL", "Dashboard"],
+    name: { latin: "Alkham", arabic: "الخام" },
+  },
+  {
+    slug: "dhilal-alsharq",
+    shots: [laptop("dhilal-alsharq"), phone("dhilal-alsharq")],
     tags: ["React", "Motion", "RTL"],
-    name: { arabic: "ظل الشرق" },
+    name: { arabic: "ظلال الشرق" },
     liveHref: "https://shalal-sharq-dine.base44.app/",
   },
   {
+    slug: "ghadarah",
+    shots: [laptop("ghadarah"), phone("ghadarah")],
+    tags: ["AR / EN / FR", "RTL"],
+    name: { latin: "Ghadarah", arabic: "غضارة" },
+  },
+  {
     slug: "riwaq",
-    image: "/work/riwaq.png",
+    shots: [laptop("riwaq"), phone("riwaq")],
     tags: ["Next.js", "Tailwind", "Motion"],
     name: { latin: "Riwaq" },
     liveHref: "https://cafe-landing-page-psi-roan.vercel.app/",
   },
   {
-    slug: "nabd-alibtikar",
-    image: "/work/nabd-alibtikar.png",
-    tags: ["Next.js", "Tailwind", "Bilingual"],
-    name: { arabic: "نبض الابتكار" },
-    liveHref: "https://www.nbdco.sa/ar",
-  },
-  {
-    slug: "trackify",
-    image: "/work/trackify.png",
-    tags: ["React", "Recharts", "Node"],
-    name: { latin: "Trackify" },
-    repoHref: "https://github.com/Mu3ammed-ibrahim/Trackify",
-  },
-  {
     slug: "kobonvip",
-    image: "/work/kobonvip.png",
+    shots: [laptop("kobonvip")],
     tags: ["Next.js", "Tailwind", "RTL"],
     name: { latin: "Kobon VIP", arabic: "كوبون VIP" },
     liveHref: "https://www.kobonvip.com/",
