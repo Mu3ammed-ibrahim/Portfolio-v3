@@ -75,6 +75,7 @@ export const projects: Project[] = [
     shots: [laptop("ghadarah"), phone("ghadarah")],
     tags: ["AR / EN / FR", "RTL"],
     name: { latin: "Ghadarah", arabic: "غضارة" },
+    liveHref: "https://www.gnajd.com/ar",
   },
   {
     slug: "riwaq",
