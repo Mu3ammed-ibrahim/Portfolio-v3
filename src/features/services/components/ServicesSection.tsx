@@ -22,10 +22,10 @@ export function ServicesSection({ t }: ServicesSectionProps) {
   return (
     <section id="services" className="relative z-[1]">
       <RevealGroup className="wrap pt-[calc(var(--cut)+44px)] pb-18 lg:pt-[calc(var(--cut)+56px)] lg:pb-24">
-        <div className="mb-12">
+        <div data-outro="start" className="mb-12">
           <SectionHeading>{t.services.heading}</SectionHeading>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div data-outro="recede" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {t.services.items.map((item, index) => (
             <div key={item.title} className={spans[index]}>
               <ServiceCard

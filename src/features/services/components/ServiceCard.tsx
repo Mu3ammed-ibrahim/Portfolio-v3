@@ -7,9 +7,11 @@ export function ServiceCard({ index, title, body, icon: Glyph }: ServiceCardProp
 
   return (
     <article
-      data-reveal={index * 0.08}
+      data-unveil={(index % 3) * 0.12}
+      data-spotlight
       className="group/svc relative h-full min-h-[260px] overflow-hidden border border-divider bg-surface transition-colors duration-500 ease-out-expo hover:border-brand/60"
     >
+      <span aria-hidden className="spotlight" />
       <div
         data-scroll-transform
         data-scroll-y={scrollY}

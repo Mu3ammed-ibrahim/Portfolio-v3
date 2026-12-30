@@ -22,6 +22,7 @@ export function SectionBand({ id, wedge, children }: SectionBandProps) {
       >
         {wedge ? (
           <span
+            data-wedge={wedge}
             className={cn(
               "absolute bottom-0 size-[clamp(120px,16vw,260px)] bg-brand",
               wedge === "start" ? "start-0 wedge-start" : "end-0 wedge-end",

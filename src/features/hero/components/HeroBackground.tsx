@@ -81,18 +81,21 @@ export function HeroBackground({ alt }: HeroBackgroundProps) {
         {/* The portrait crop leaves its top third empty, so the layer rises 30% on narrow screens to
             lift his face above the copy. On desktop the subject sits on the right; mirroring under
             RTL keeps him clear of the Arabic copy. */}
-        <picture>
-          <source media={DESKTOP} srcSet={desktop} />
-          <img
-            {...mobile}
-            alt={alt}
-            className="object-cover object-[60%_center] lg:object-center lg:rtl:-scale-x-100"
-          />
-        </picture>
+        <div data-depth="10" className="absolute -inset-3">
+          <picture>
+            <source media={DESKTOP} srcSet={desktop} />
+            <img
+              {...mobile}
+              alt={alt}
+              className="object-cover object-[60%_center] lg:object-center lg:rtl:-scale-x-100"
+            />
+          </picture>
+        </div>
       </div>
       <div
         aria-hidden
         data-hero-atmosphere
+        data-depth="-48"
         className="pointer-events-none absolute -inset-[12%] bg-[radial-gradient(circle_at_72%_34%,rgba(236,48,19,0.16),transparent_34%)] opacity-80 mix-blend-screen"
       />
       {/* Scrims: from the reading edge on desktop, from the bottom on narrow screens */}

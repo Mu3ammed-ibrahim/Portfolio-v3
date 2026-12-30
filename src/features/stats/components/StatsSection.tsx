@@ -21,16 +21,20 @@ export function StatsSection({ t }: StatsSectionProps) {
   return (
     <SectionBand>
       <RevealGroup className="wrap grid grid-cols-1 gap-10 py-18 lg:grid-cols-[.7fr_2fr] lg:items-center lg:gap-14 lg:py-24">
-        <SectionHeading>{t.stats.heading}</SectionHeading>
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div data-outro="start">
+          <SectionHeading>{t.stats.heading}</SectionHeading>
+        </div>
+        <ul data-outro="lift" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {stats.map((stat, index) => {
             const Icon = icons[index % icons.length];
             return (
               <li
                 key={stat.suffix + stat.target}
                 data-reveal={index * 0.08}
-                className="flex flex-col gap-5 border border-divider bg-ground/60 p-6"
+                data-spotlight
+                className="relative flex flex-col gap-5 border border-divider bg-ground/60 p-6 transition-colors duration-500 hover:border-brand/60"
               >
+                <span aria-hidden className="spotlight" />
                 <Icon aria-hidden className="size-6 text-brand" />
                 <StatCounter target={stat.target} suffix={stat.suffix} />
                 <p className="meta leading-[1.7] text-ink-muted">

@@ -15,6 +15,7 @@ export function ContactSection({ t }: ContactSectionProps) {
         <div className="relative -mx-6 flex flex-col justify-center bg-brand px-6 py-14 md:-mx-12 md:px-12 lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0">
           <div
             aria-hidden
+            data-slide
             className="absolute -inset-y-24 -start-[100vw] end-0 hidden slant-end bg-brand lg:block"
           />
           {/* Ground on brand is 4.6:1; ink is only large-text safe, so the small label uses ground. */}

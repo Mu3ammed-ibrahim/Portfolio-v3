@@ -137,6 +137,11 @@
   body {
     @apply bg-ground text-ink antialiased;
   }
+  /* Outros drift sideways past the gutter. Clipping on <body> alone moves to the viewport, where
+     phones still widen the page to fit. X only: band edges overhang their section vertically. */
+  main > section {
+    overflow-x: clip;
+  }
 }
 
 /* The intro overlay holds the page still until it starts to leave. Keeping the scrollbar's gutter
@@ -383,6 +388,48 @@ html:has(#intro[data-intro="play"]) {
   @media (prefers-reduced-motion: reduce) {
     &::after {
       display: none;
+    }
+  }
+}
+
+/* A light that follows the pointer across a [data-spotlight] card; PointerEffects feeds --mx/--my. */
+@utility spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--brand) 20%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+  @media (hover: hover) {
+    &:where([data-spotlight]:hover > *) {
+      opacity: 1;
+    }
+  }
+}
+
+/* Native <details> opening at its own pace. Browsers without ::details-content or keyword sizes
+   simply open it at once. */
+@utility smooth-details {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    interpolate-size: allow-keywords;
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+        content-visibility 0.5s allow-discrete;
+    }
+    &[open]::details-content {
+      block-size: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &::details-content {
+        transition: none;
+      }
     }
   }
 }

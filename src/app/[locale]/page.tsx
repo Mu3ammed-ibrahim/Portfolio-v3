@@ -4,6 +4,7 @@ import { ContactSection } from "@/features/contact/components/ContactSection";
 import { FaqSection } from "@/features/faq/components/FaqSection";
 import { Hero } from "@/features/hero/components/Hero";
 import { ServicesSection } from "@/features/services/components/ServicesSection";
+import { PointerEffects } from "@/features/site-shell/components/PointerEffects";
 import { SiteFooter } from "@/features/site-shell/components/SiteFooter";
 import { SiteHeader } from "@/features/site-shell/components/SiteHeader";
 import { StackSection } from "@/features/stack/components/StackSection";
@@ -22,6 +23,7 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]">) 
     <>
       <SiteHeader t={t} locale={locale} />
       <SpeedInsights/>
+      <PointerEffects />
       <main>
         <Hero t={t} />
         <AboutSection t={t} />

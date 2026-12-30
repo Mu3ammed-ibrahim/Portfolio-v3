@@ -11,6 +11,8 @@ export function dragToScroll(
   /** -1 in LTR, +1 in RTL: the same sign the pin tween uses to decide which way x travels. */
   sign: number,
   pin: () => ScrollTrigger | null,
+  /** Page scroll per pixel of track travel, so the card stays under the thumb. */
+  ratio: () => number,
 ) {
   let x = 0;
   let y = 0;
@@ -44,7 +46,8 @@ export function dragToScroll(
     y = touch.clientY;
     // Clamped to the pin, so a long fling can't throw the reader out of the section sideways.
     if (axis === "x") {
-      window.scrollTo({ top: gsap.utils.clamp(trigger.start, trigger.end, window.scrollY - sign * delta) });
+      const target = window.scrollY - sign * delta * ratio();
+      window.scrollTo({ top: gsap.utils.clamp(trigger.start, trigger.end, target) });
     }
   };
 
