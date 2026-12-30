@@ -6,23 +6,25 @@ import { LogoMark } from "@/lib/brand/LogoMark";
 import { EASE_OUT, MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap";
 import { INTRO_DONE_EVENT, INTRO_ID } from "@/lib/intro-gate";
 
-const SEEN_KEY = "mo-intro-seen";
-// Decides during HTML parsing whether this load gets the intro: first page of the tab's session,
-// motion allowed. The overlay is display:none until this flags it, so with JS off, on repeat
-// visits, or if storage throws, it never shows and can't trap the page. If the app still hasn't
-// hydrated (marked data-live) after 5s, it drops the intro rather than keep a slow load waiting.
-// A static string with no user input, so the inline HTML carries no injection risk.
-const DECIDE = `try{var e=document.getElementById("${INTRO_ID}");if(e&&!sessionStorage.getItem("${SEEN_KEY}")&&matchMedia("${MOTION_OK}").matches){sessionStorage.setItem("${SEEN_KEY}","1");e.dataset.intro="play";setTimeout(function(){if(e.dataset.intro==="play"&&!("live" in e.dataset))e.dataset.intro="done"},5000)}}catch(_){}`;
+declare global {
+  interface Window {
+    __introClaimed?: boolean;
+  }
+}
+
+// Decides during HTML parsing whether this load gets the intro: every full page load, refreshes
+// included, as long as motion is allowed. The flag lives on window, so it resets with each load but
+// survives the EN/AR toggle, which remounts this layout without one. The overlay is display:none
+// until this flags it, so with JS off it never shows and can't trap the page. If the app still
+// hasn't hydrated (marked data-live) after 5s, it drops the intro rather than keep a slow load
+// waiting. A static string with no user input, so the inline HTML carries no injection risk.
+const DECIDE = `try{var e=document.getElementById("${INTRO_ID}");if(e&&!window.__introClaimed&&matchMedia("${MOTION_OK}").matches){window.__introClaimed=true;e.dataset.intro="play";setTimeout(function(){if(e.dataset.intro==="play"&&!("live" in e.dataset))e.dataset.intro="done"},5000)}}catch(_){}`;
 
 // DECIDE's test for when React gets there first: Next's bundles load async and can hydrate before
 // a parse-time script that's still waiting on stylesheets. Whichever runs first takes the flag.
 function claimIntro(overlay: HTMLElement) {
-  try {
-    if (sessionStorage.getItem(SEEN_KEY) || !matchMedia(MOTION_OK).matches) return false;
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    return false;
-  }
+  if (window.__introClaimed || !matchMedia(MOTION_OK).matches) return false;
+  window.__introClaimed = true;
   overlay.dataset.intro = "play";
   return true;
 }
@@ -31,7 +33,7 @@ function claimIntro(overlay: HTMLElement) {
 const SLOPE = 14;
 
 /**
- * First-visit intro: the mark draws itself, "Welcome to MO Studio" rises, then the panel wipes
+ * Page-load intro: the mark draws itself, "Welcome to MO Studio" rises, then the panel wipes
  * upward along a diagonal with a red curtain trailing it. Decorative (aria-hidden); the hero keeps
  * the real heading. Any click or key press skips to the exit. States on the overlay, all owned by
  * the DOM: none (hidden) → "play" → "leaving" (hero entrance starts, page usable) → "done".

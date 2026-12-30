@@ -12,7 +12,7 @@ type HeroIntroProps = { children: ReactNode; className?: string };
  * Plays the hero entrance as the intro overlay wipes away. The hero ships visible in the server
  * HTML so the headline counts as painted at first paint (LCP ignores the overlay covering it); the
  * hidden start state is only applied while the overlay hides it, so it never flashes. Without an
- * intro (repeat visit, reduced motion, or the overlay's slow-load fallback) the hero simply stays put.
+ * intro (language switch, reduced motion, or the overlay's slow-load fallback) the hero simply stays put.
  */
 export function HeroIntro({ children, className }: HeroIntroProps) {
   const scope = useRef<HTMLDivElement>(null);

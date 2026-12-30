@@ -2,6 +2,7 @@
 
 import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { rememberScroll } from "@/features/site-shell/lib/scroll-memory";
 import { MOTION_OK, ScrollTrigger, gsap } from "@/lib/gsap";
 
 const subscribe = (onChange: () => void) => {
@@ -24,6 +25,10 @@ export function SmoothScroll() {
 function LenisOnGsapTicker() {
   const lenisRef = useRef<LenisRef>(null);
   useLenis(() => ScrollTrigger.update());
+
+  // This component only mounts after hydration, when the sections' layout effects have built their
+  // pins. Under reduced motion nothing pins or glides and the browser's own restore is enough.
+  useEffect(() => rememberScroll(), []);
 
   useEffect(() => {
     const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000);
